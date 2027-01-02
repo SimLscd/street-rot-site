@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street Rot sur iPhone Duo</title>
+<meta name="description" content="The street up top. Your thumbs below. Set your iPhone Duo half-folded on a table. The game takes the top half, the controls take the bottom half, and nothing hides the zombies any more."><meta property="og:title" content="Street Rot on iPhone Duo"><meta property="og:description" content="The street up top. Your thumbs below."><meta property="og:image" content="https://simlscd.github.io/street-rot-site/duo/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0c0d10">
+<style>@font-face{font-family:Dirt;src:url(duo/Dirt.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(duo/Barlow500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(duo/Barlow700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;scrollbar-color:#6b4a35 #0f0c0a;background:#0f0c0a}
+body{margin:0;background:#0f0c0a;color:#e9e0d2;font:500 19px/1.5 Barlow,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word;overflow-x:clip}
+::selection{background:#ffd23e;color:#1a0f08}
+.in{max-width:1160px;margin:0 auto;padding:0 28px}
+header{position:absolute;left:0;right:0;z-index:5}header .in{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
+.logo{font:27px/1 Dirt,sans-serif;color:#f6f1e7}.logo b{font-weight:400;color:#ff4a38}
+nav{display:flex;gap:4px}nav a{padding:10px 14px;border-radius:8px;color:#cbbfae;text-decoration:none;font-size:17px}nav a:hover{color:#fff}nav a[aria-current]{background:#ffffff1a;color:#fff}
+h1,h2{font-family:Dirt,sans-serif;font-weight:400;text-wrap:balance}
+h1 span{display:block}h1{font-size:clamp(2.5rem,5.1vw,4.4rem);line-height:1.06;color:#ffd23e;margin:0 0 24px}
+h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.12;color:#f6f1e7;margin:0 0 14px}
+h3{font-size:21px;line-height:1.3;font-weight:700;color:#ffd23e;margin:44px 0 12px}
+p{margin:0 0 16px;max-width:62ch;text-wrap:pretty}a{color:#ff9d8a;text-underline-offset:.18em;text-decoration-thickness:1.5px}a:hover{color:#ffd23e}
+.intro{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:34ch;margin-bottom:28px}.petit{font-size:17px;color:#b9ac9b}
+.btn{display:inline-block;background:#d3221a;color:#fff;font-weight:700;font-size:21px;line-height:1.2;text-decoration:none;padding:16px 26px 17px;border-radius:12px;transition:background .2s,translate .2s cubic-bezier(.16,1,.3,1)}.btn:hover{background:#ec3527;color:#fff}.btn:active{translate:0 2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible,label:has(:focus-visible){outline:3px solid #ffd23e;outline-offset:3px}
+.js main>section[hidden]{display:none}
+
+/* the phone on its table */
+.tete{background:linear-gradient(#0b0d11 0,#12100f 46%,#2b1a11 66%,#1d120c 84%,#0f0c0a 100%);padding:96px 0 40px}
+.tete .in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:28px 48px;align-items:center}
+.demo{--h:min(600px,calc(100svh - 250px),124vw);min-width:0;display:flex;flex-direction:column;align-items:center}
+.scene{position:relative;height:max(var(--h),380px);width:100%;perspective:1500px;perspective-origin:50% 0}
+.scene>*{position:absolute;inset:0;margin:auto}
+.duo{height:100%;aspect-ratio:1004/1426;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .35s;transform:translateY(8%)}
+.moitie{position:absolute;left:0;right:0;height:50%;background:#050505;border:solid #8f8983;border-width:2px;transition:transform 1s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
+.haut{top:0;border-radius:26px 26px 0 0;border-bottom:0;transform-origin:50% 100%;transform:rotateX(7deg);padding:9px 9px 0}
+.bas{bottom:0;border-radius:0 0 26px 26px;border-top:0;transform-origin:50% 0;transform:rotateX(61deg);padding:0 9px 9px;transform-style:preserve-3d}
+.bas:after{content:"";position:absolute;left:22px;right:22px;top:100%;height:13px;transform-origin:50% 0;transform:rotateX(-88deg);background:linear-gradient(#a49d95,#5b5651)}
+.moitie canvas{display:block;width:100%;height:100%;background:#0b0a09 0 0/100% 200% no-repeat}
+.haut canvas{border-radius:18px 18px 0 0}.bas canvas{border-radius:0 0 18px 18px;background-position:0 100%}
+.demo[data-l=fr] canvas{background-image:url(duo/demo-fr.webp)}.demo[data-l=en] canvas{background-image:url(duo/demo-en.webp)}
+.seul{height:78%;aspect-ratio:1398/2034;background:#050505;border:2px solid #8f8983;border-radius:26px;padding:8px;opacity:0;transform:translateY(5%) scale(.9);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .35s;visibility:hidden}
+.seul img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.demo[data-pos=o] .duo{transform:none}.demo[data-pos=o] .moitie{transform:none}.demo[data-pos=o] .bas:after{opacity:0}
+.demo[data-pos=f] .duo{opacity:0;transform:scale(.86)}.demo[data-pos=f] .moitie{transform:none}.demo[data-pos=f] .seul{opacity:1;transform:none;visibility:visible}
+.barre{display:flex;gap:8px;align-items:stretch;margin-top:26px;position:relative}
+fieldset{display:flex;margin:0;padding:4px;border:0;border-radius:14px;background:#0b0908;min-width:0}legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:flex;align-items:center;gap:8px;padding:9px 15px 9px 11px;min-height:46px;border-radius:10px;color:#c9bdac;font-size:18px;line-height:1.15;cursor:pointer;transition:background .2s,color .2s}label:hover{color:#fff}label:has(:checked){background:#ffd23e;color:#1a0f08;font-weight:700}
+input{position:absolute;opacity:0;width:1px;height:1px}svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.stop{border:0;border-radius:14px;background:#0b0908;color:#c9bdac;width:54px;display:grid;place-items:center;cursor:pointer;padding:0}.stop[hidden]{display:none}.stop:hover{color:#fff}.stop .b{display:none}.stop.off .a{display:none}.stop.off .b{display:inline;fill:currentColor}
+.dit{margin:14px 0 0;text-align:center;min-height:3em;max-width:40ch;text-wrap:balance}.demo[data-pos=f] .stop{visibility:hidden}.un{white-space:nowrap}
+
+.plie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px 90px;align-items:center;padding-top:72px;padding-bottom:72px}.plie img{width:100%;height:auto;border-radius:16px;display:block}.plie h2+p{margin-bottom:52px}.plie h2:last-of-type+p{margin-bottom:0}.plie p{font-size:21px;max-width:46ch}
+.vues{padding-top:48px;padding-bottom:96px}.vues h2+h3{margin-top:22px}
+.rang{display:flex;gap:12px}.rang a{flex:var(--r) 1 0;min-width:0;border-radius:12px;overflow:hidden;display:block}.rang img{display:block;width:100%;height:auto;transition:scale .5s cubic-bezier(.16,1,.3,1),filter .3s}.rang a:hover img{scale:1.025;filter:brightness(1.1)}
+.fuite{background:#33130d;padding:80px 0}.fuite .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px 80px;align-items:center}.fuite video{width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;display:block;background:#000}.fuite p{font-size:21px}.fuite .petit{font-size:18px;color:#d9bfb3}
+.fin{padding-top:104px;padding-bottom:104px}.fin p{font-size:21px}.fin p+p{margin-top:28px}
+footer{background:#0a0807;padding:36px 0 56px;color:#b9ac9b;font-size:17px}footer p{margin:0 0 10px}footer p a+a{margin-left:18px}summary{cursor:pointer;padding:8px 0;width:max-content}details p{max-width:90ch;font-size:16px}
+main>section+section{border-top:1px solid #3a2b26}.js main>section+section{border:0}
+@media(max-width:900px){.tete{padding-top:92px;background:linear-gradient(#0b0d11 0,#12100f 52%,#2b1a11 70%,#1d120c 88%,#0f0c0a 100%)}.tete .in,.plie,.fuite .in{grid-template-columns:minmax(0,1fr)}.intro{max-width:44ch}.demo{--h:min(560px,68svh,118vw)}.plie img{max-width:380px}.plie{padding-top:56px}.fuite video{max-width:340px}.vues{padding-bottom:72px}.fin{padding-top:72px;padding-bottom:72px}}
+@media(max-width:560px){body{font-size:18px}.in{padding-left:18px;padding-right:18px}.logo{font-size:23px}nav a{padding:10px;font-size:16px}h1{font-size:clamp(1.8rem,9vw,2.8rem)}.rang{flex-wrap:wrap;gap:10px}.rang a{flex:1 0 100%}.rang.deux a{flex:1 0 40%}.rang.deux a:first-child:nth-last-child(3){flex:1 0 100%}label{flex-direction:column;gap:3px;padding:8px 11px;font-size:16px;text-align:center;justify-content:center}.barre{max-width:100%}.stop{width:46px}.moitie{border-radius:18px 18px 0 0}.bas{border-radius:0 0 18px 18px}.haut,.haut canvas{border-radius:18px 18px 0 0}.haut canvas{border-radius:12px 12px 0 0}.bas canvas{border-radius:0 0 12px 12px}.moitie.haut{padding:6px 6px 0}.moitie.bas{padding:0 6px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style></head><body>
+<header><div class="in"><span class="logo">STREET <b>ROT</b></span><nav aria-label="Langue / Language"><a href="#fr" lang="fr">Français</a><a href="#en" lang="en">English</a></nav></div></header>
+<main>
+<section id="fr" lang="fr" data-co="Le jeu remplit tout l’écran, debout ou couché." data-cp="La rue en haut, les commandes en bas, aucun bouton sur la pliure." data-cf="Le jeu remplit aussi l’écran extérieur." data-pause="Mettre la démonstration en pause" data-lire="Relancer la démonstration">
+<div class="tete"><div class="in">
+<div class="mots"><h1><span>La rue en haut.</span> <span>Tes pouces en bas.</span></h1><p class="intro">Pose ton iPhone Duo à moitié plié sur une table. Le jeu prend la moitié du haut, les commandes celle du bas, et rien ne cache plus les zombies.</p><p><a class="btn" href="https://apps.apple.com/app/id6853836173">Voir sur l’App Store</a></p><p class="petit">Gratuit, achats facultatifs. Version 1.1 ou plus récente.</p></div>
+<div class="demo" data-l="fr"><div class="scene" role="img" aria-label="Démonstration : le vrai jeu dans les trois positions de l’iPhone Duo"><div class="duo"><div class="moitie haut"><canvas width="720" height="512"></canvas></div><div class="moitie bas"><canvas width="720" height="512"></canvas></div></div><div class="seul"><img src="duo/ferme-1-rue-fr.webp" width="1400" height="2037" alt=""></div></div>
+<div class="barre"><fieldset><legend>Position du téléphone</legend><label><input type="radio" name="pos-fr" value="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 12h14" stroke-dasharray="1.5 2.5"/></svg><span>Ouvert</span></label><label><input type="radio" name="pos-fr" value="p" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11a2 2 0 0 1 2 2v8h-15V5a2 2 0 0 1 2-2zM4.5 13h15l2.2 5.6a1.4 1.4 0 0 1-1.3 1.9H3.6a1.4 1.4 0 0 1-1.3-1.9z"/></svg><span>À moitié plié</span></label><label><input type="radio" name="pos-fr" value="f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2.2"/><path d="M19.2 7.5v9"/></svg><span>Fermé</span></label></fieldset><button class="stop" type="button" aria-label="Mettre la démonstration en pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.5v13M16 5.5v13"/><path class="b" d="M8 5l11 7-11 7z"/></svg></button></div>
+<p class="dit" aria-live="polite">La rue en haut, les commandes en bas, aucun bouton sur la pliure.</p></div>
+</div></div>
+<div class="in plie"><div class="mots"><h2><span class="un">Plie-le</span> en pleine course</h2><p>Le jeu se met en pause et se range tout seul : la rue en haut, les commandes en bas. Touche « Reprendre », la horde est toujours là. <span class="un">Déplie-le</span>, tu retrouves le plein écran.</p><h2>Les cartes passent en bas aussi</h2><p>Tu choisis tes améliorations et tu ouvres les menus sur la moitié posée à plat, sans tendre le bras. La rue reste devant toi.</p></div><img src="duo/pose-2-cartes-fr.webp" width="1400" height="1990" loading="lazy" alt="Trois cartes d’amélioration sur la moitié basse, la rue et les zombies sur la moitié haute"></div>
+<div class="in vues"><h2>Le jeu dans chaque position</h2>
+<h3>À moitié plié</h3><div class="rang deux"><a href="duo/pose-1-rue-fr.webp" style="--r:0.704"><img src="duo/pose-1-rue-fr.webp" width="1400" height="1990" loading="lazy" alt="À moitié plié : le survivant court devant une horde en feu, les commandes sur la moitié basse"></a><a href="duo/pose-3-survie-fr.webp" style="--r:0.704"><img src="duo/pose-3-survie-fr.webp" width="1400" height="1990" loading="lazy" alt="À moitié plié : le mode Survie"></a><a href="duo/pose-4-roquette-fr.webp" style="--r:0.704"><img src="duo/pose-4-roquette-fr.webp" width="1400" height="1990" loading="lazy" alt="À moitié plié : une explosion dans la foule"></a></div>
+<h3>Ouvert</h3><div class="rang"><a href="duo/1-rue-fr.webp" style="--r:1.421"><img src="duo/1-rue-fr.webp" width="1400" height="985" loading="lazy" alt="Ouvert : une rue remplie de zombies"></a><a href="duo/2-incendie-fr.webp" style="--r:1.421"><img src="duo/2-incendie-fr.webp" width="1400" height="985" loading="lazy" alt="Ouvert : un tir dans la foule près d’un incendie"></a><a href="duo/7-tenues-fr.webp" style="--r:1.421"><img src="duo/7-tenues-fr.webp" width="1400" height="985" loading="lazy" alt="Ouvert : la boutique et la tenue Ronin"></a></div>
+<h3>Fermé</h3><div class="rang deux"><a href="duo/ferme-1-rue-fr.webp" style="--r:0.687"><img src="duo/ferme-1-rue-fr.webp" width="1400" height="2037" loading="lazy" alt="Fermé : la même rue sur l’écran extérieur"></a><a href="duo/ferme-4-survie-fr.webp" style="--r:0.687"><img src="duo/ferme-4-survie-fr.webp" width="1400" height="2037" loading="lazy" alt="Fermé : le mode Survie"></a><a href="duo/ferme-6-carte-fr.webp" style="--r:0.687"><img src="duo/ferme-6-carte-fr.webp" width="1400" height="2037" loading="lazy" alt="Fermé : la carte de la ville"></a><a href="duo/ferme-7-tenues-fr.webp" style="--r:0.687"><img src="duo/ferme-7-tenues-fr.webp" width="1400" height="2037" loading="lazy" alt="Fermé : la boutique et la tenue Ronin"></a></div></div>
+<div class="fuite"><div class="in"><video controls playsinline preload="none" poster="duo/promo-fr.webp" width="720" height="1280" aria-label="Vidéo : le survivant fuit une horde, puis le téléphone se plie"><source src="duo/promo-fr.mp4" type="video/mp4"></video><div class="mots"><h2>Une horde aux trousses</h2><p>Seize secondes de poursuite, avec le son.</p><p class="petit">Le jeu à l’écran est le vrai. Le téléphone est en images de synthèse.</p></div></div></div>
+<div class="in fin"><h2>Rallume la ville</h2><p>Dix quartiers plongés dans le noir, à reprendre rue par rue, et un mode Survie. Sans publicité, sans compte, et tout marche hors ligne. Sur iPhone, iPhone Duo et iPad.</p><p><a class="btn" href="https://apps.apple.com/app/id6853836173">Voir sur l’App Store</a></p></div>
+<footer><div class="in"><p>Une question sur le jeu ? <a href="mailto:simlscd.dev@gmail.com">simlscd.dev@gmail.com</a></p><p><a href="assistance.html#fr">Assistance</a> <a href="confidentialite.html#fr">Confidentialité</a></p><details><summary>Crédits des modèles 3D</summary><p>CC BY 4.0, Sketchfab, modifiés : Ploobert, DM-913, sanyaork, alexalbinyana, CatBYTE Studio, Elisey, Maks Sokolowski, Comrade1280, Zack_Hawley, Outlier Spa, Kuba "Volant" Wójcik, honky, -Arthur-, Sebastian Webster, Renafox, zurovsky7, emran.bayati, Daniel Zhabotinsky, Sabri Ayeş, thethieme, YJ_, KI NG, xrooshka, helijah, polbrainstorm, paethon, FewBlend, neverfollow81, Evan, TomasKiniulis, Mirandanimator, creationwasteland, dark-minaz, evgenymur, seangorman, Emanuel, vinrax, PorscheAaron, Leandro Andrade.</p></details><p>Street Rot, 2027. Simon Lascaud</p></div></footer>
+</section>
+<section id="en" lang="en" data-co="The game fills the whole screen, upright or sideways." data-cp="The street up top, the controls below, no button on the fold." data-cf="The game fills the outer screen too." data-pause="Pause the demo" data-lire="Play the demo">
+<div class="tete"><div class="in">
+<div class="mots"><h1><span>The street up top.</span> <span>Your thumbs below.</span></h1><p class="intro">Set your iPhone Duo half-folded on a table. The game takes the top half, the controls take the bottom half, and nothing hides the zombies any more.</p><p><a class="btn" href="https://apps.apple.com/app/id6853836173">View on the App Store</a></p><p class="petit">Free, with optional purchases. Version 1.1 or later.</p></div>
+<div class="demo" data-l="en"><div class="scene" role="img" aria-label="Demo: the real game in the three positions of iPhone Duo"><div class="duo"><div class="moitie haut"><canvas width="720" height="512"></canvas></div><div class="moitie bas"><canvas width="720" height="512"></canvas></div></div><div class="seul"><img src="duo/ferme-1-rue-en.webp" width="1400" height="2037" alt=""></div></div>
+<div class="barre"><fieldset><legend>Phone position</legend><label><input type="radio" name="pos-en" value="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 12h14" stroke-dasharray="1.5 2.5"/></svg><span>Open</span></label><label><input type="radio" name="pos-en" value="p" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11a2 2 0 0 1 2 2v8h-15V5a2 2 0 0 1 2-2zM4.5 13h15l2.2 5.6a1.4 1.4 0 0 1-1.3 1.9H3.6a1.4 1.4 0 0 1-1.3-1.9z"/></svg><span>Half-folded</span></label><label><input type="radio" name="pos-en" value="f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="10" height="14" rx="2.2"/><path d="M19.2 7.5v9"/></svg><span>Closed</span></label></fieldset><button class="stop" type="button" aria-label="Pause the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.5v13M16 5.5v13"/><path class="b" d="M8 5l11 7-11 7z"/></svg></button></div>
+<p class="dit" aria-live="polite">The street up top, the controls below, no button on the fold.</p></div>
+</div></div>
+<div class="in plie"><div class="mots"><h2>Fold it mid-chase</h2><p>The game pauses and rearranges itself: the street up top, the controls below. Tap “Resume” and the horde is still there. Unfold it and you are back to full screen.</p><h2>Your cards move down too</h2><p>You pick upgrades and open menus on the half that lies flat, without reaching. The street stays in front of you.</p></div><img src="duo/pose-2-cartes-en.webp" width="1400" height="1990" loading="lazy" alt="Three upgrade cards on the lower half, the street and the zombies on the upper half"></div>
+<div class="in vues"><h2>The game in every position</h2>
+<h3>Half-folded</h3><div class="rang deux"><a href="duo/pose-1-rue-en.webp" style="--r:0.704"><img src="duo/pose-1-rue-en.webp" width="1400" height="1990" loading="lazy" alt="Half-folded: the survivor runs ahead of a burning horde, controls on the lower half"></a><a href="duo/pose-3-survie-en.webp" style="--r:0.704"><img src="duo/pose-3-survie-en.webp" width="1400" height="1990" loading="lazy" alt="Half-folded: Survival mode"></a><a href="duo/pose-4-roquette-en.webp" style="--r:0.704"><img src="duo/pose-4-roquette-en.webp" width="1400" height="1990" loading="lazy" alt="Half-folded: an explosion in the crowd"></a></div>
+<h3>Open</h3><div class="rang"><a href="duo/1-rue-en.webp" style="--r:1.421"><img src="duo/1-rue-en.webp" width="1400" height="985" loading="lazy" alt="Open: a street full of zombies"></a><a href="duo/2-incendie-en.webp" style="--r:1.421"><img src="duo/2-incendie-en.webp" width="1400" height="985" loading="lazy" alt="Open: shooting into the crowd next to a fire"></a><a href="duo/7-tenues-en.webp" style="--r:1.421"><img src="duo/7-tenues-en.webp" width="1400" height="985" loading="lazy" alt="Open: the shop and the Ronin outfit"></a></div>
+<h3>Closed</h3><div class="rang deux"><a href="duo/ferme-1-rue-en.webp" style="--r:0.687"><img src="duo/ferme-1-rue-en.webp" width="1400" height="2037" loading="lazy" alt="Closed: the same street on the outer screen"></a><a href="duo/ferme-4-survie-en.webp" style="--r:0.687"><img src="duo/ferme-4-survie-en.webp" width="1400" height="2037" loading="lazy" alt="Closed: Survival mode"></a><a href="duo/ferme-6-carte-en.webp" style="--r:0.687"><img src="duo/ferme-6-carte-en.webp" width="1400" height="2037" loading="lazy" alt="Closed: the map of the city"></a><a href="duo/ferme-7-tenues-en.webp" style="--r:0.687"><img src="duo/ferme-7-tenues-en.webp" width="1400" height="2037" loading="lazy" alt="Closed: the shop and the Ronin outfit"></a></div></div>
+<div class="fuite"><div class="in"><video controls playsinline preload="none" poster="duo/promo-en.webp" width="720" height="1280" aria-label="Video: the survivor runs from a horde, then the phone folds"><source src="duo/promo-en.mp4" type="video/mp4"></video><div class="mots"><h2>A horde on your heels</h2><p>Sixteen seconds of chase, with sound.</p><p class="petit">The game on screen is real. The phone is computer-generated.</p></div></div></div>
+<div class="in fin"><h2>Bring back the light</h2><p>Ten districts in the dark to take back street by street, plus a Survival mode. No ads, no account, and everything works offline. On iPhone, iPhone Duo and iPad.</p><p><a class="btn" href="https://apps.apple.com/app/id6853836173">View on the App Store</a></p></div>
+<footer><div class="in"><p>A question about the game? <a href="mailto:simlscd.dev@gmail.com">simlscd.dev@gmail.com</a></p><p><a href="assistance.html#en">Support</a> <a href="confidentialite.html#en">Privacy</a></p><details><summary>3D model credits</summary><p>CC BY 4.0, Sketchfab, modified: Ploobert, DM-913, sanyaork, alexalbinyana, CatBYTE Studio, Elisey, Maks Sokolowski, Comrade1280, Zack_Hawley, Outlier Spa, Kuba "Volant" Wójcik, honky, -Arthur-, Sebastian Webster, Renafox, zurovsky7, emran.bayati, Daniel Zhabotinsky, Sabri Ayeş, thethieme, YJ_, KI NG, xrooshka, helijah, polbrainstorm, paethon, FewBlend, neverfollow81, Evan, TomasKiniulis, Mirandanimator, creationwasteland, dark-minaz, evgenymur, seangorman, Emanuel, vinrax, PorscheAaron, Leandro Andrade.</p></details><p>Street Rot, 2027. Simon Lascaud</p></div></footer>
+</section>
+</main>
+<script>(function(){
+var d=document,T={"fr":"Street Rot sur iPhone Duo","en":"Street Rot on iPhone Duo"},S={},cur;d.documentElement.className='js';
+['fr','en'].forEach(function(k){var s=d.getElementById(k);s.removeAttribute('id');S[k]={el:s}});
+// The film shows the game being folded at PLI and back in play at JEU: the phone folds at that very moment.
+var PLI=3.95,JEU=5.35;
+function demo(s,l){
+ var el=s.el.querySelector('.demo'),cv=el.querySelectorAll('canvas'),g=[cv[0].getContext('2d'),cv[1].getContext('2d')],dit=el.querySelector('.dit'),stop=el.querySelector('.stop'),rs=el.querySelectorAll('input'),v=d.createElement('video'),pos='p',vu=true,off=false,ready=false;
+ v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ function mets(p){pos=p;el.dataset.pos=p;rs.forEach(function(r){r.checked=r.value===p});dit.textContent=s.el.dataset['c'+p]}
+ function joue(){if(off||!vu||s.el.hidden||pos==='f'){v.pause();return}var q=v.play();if(q)q.catch(function(){off=true;bouton()})}
+ function bouton(){stop.classList.toggle('off',off);stop.setAttribute('aria-label',s.el.dataset[off?'lire':'pause'])}
+ function peint(){if(v.readyState<2)return;var w=v.videoWidth,h=v.videoHeight/2;g[0].drawImage(v,0,0,w,h,0,0,720,512);g[1].drawImage(v,0,h,w,h,0,0,720,512)}
+ var auto=false;
+ function tour(){requestAnimationFrame(tour);if(s.el.hidden||!ready)return;var t=v.currentTime;
+  if(pos==='o'){if(auto&&t>=PLI-.42){mets('p');auto=false}else if(!auto&&t>=PLI-.08){v.currentTime=0}}
+  if(!v.paused||v.seeking===false)peint()}
+ v.addEventListener('ended',function(){v.currentTime=JEU;joue()});
+ v.addEventListener('loadeddata',function(){ready=true;stop.hidden=false;bouton();peint();joue()});
+ rs.forEach(function(r){r.addEventListener('change',function(){auto=false;var a=pos;mets(r.value);if(r.value==='o')v.currentTime=0;else if(r.value==='p')v.currentTime=a==='o'&&!off?PLI:JEU+3;joue()})});
+ stop.addEventListener('click',function(){off=!off;bouton();joue()});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting;joue()},{threshold:.15}).observe(el);
+ d.addEventListener('visibilitychange',function(){if(!d.hidden)joue()});
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){off=true;mets('p');v.addEventListener('loadeddata',function(){v.currentTime=9},{once:true})}
+ else{auto=true;mets('o');cv.forEach(function(c){c.style.backgroundImage='url(duo/demo-ouvert-'+l+'.webp)'})}
+ v.src='duo/demo-'+l+'.mp4';tour();s.joue=joue}
+function langue(){var h=location.hash.slice(1),l=S[h]?h:/^fr/i.test(navigator.language)?'fr':'en';d.documentElement.lang=l;d.title=T[l];
+ for(var k in S){S[k].el.hidden=k!==l;if(k!==l&&S[k].joue)S[k].joue();if(k!==l)S[k].el.querySelectorAll('video').forEach(function(v){v.pause()});var a=d.querySelector('nav a[lang='+k+']');k===l?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}
+ if(S[l].joue)S[l].joue();else demo(S[l],l);if(cur)scrollTo(0,0);cur=l}
+addEventListener('hashchange',langue);langue()
+})()
+</script>
+</body></html>
